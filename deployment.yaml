@@ -23,7 +23,7 @@ spec:
 
       - name: website
 
-        image: jagadeesh3846/exercise:2
+        image: <username>/exercise:1
 
         ports:
         - containerPort: 80
