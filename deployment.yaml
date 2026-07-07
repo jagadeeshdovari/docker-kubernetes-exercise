@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: exercise
+
+spec:
+  replicas: 4
+
+  selector:
+    matchLabels:
+      app: website
+
+  template:
+
+    metadata:
+      labels:
+        app: website
+
+    spec:
+
+      containers:
+
+      - name: website
+
+        image: jagadeesh3846/exercise:2
+
+        ports:
+        - containerPort: 80
+         resources:
+
+      requests:
+      cpu: "100m"
+      memory: "128Mi"
+
+    limits:
+      cpu: "200m"
+      memory: "256Mi"
+
+  readinessProbe:
+
+    httpGet:
+      path: /
+      port: 80
+
+    initialDelaySeconds: 5
+    periodSeconds: 5
+
+  livenessProbe:
+
+    httpGet:
+      path: /
+      port: 80
+
+    initialDelaySeconds: 10
+    periodSeconds: 10
